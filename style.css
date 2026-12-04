@@ -1,0 +1,39 @@
+* {
+    background-color: #1E1E1E;
+    color: white;
+}
+
+h1 {
+    font-family: 'Jaini Purva', 'libertinus math', 'libertinus serif', 'libertinus sans';
+}
+
+h2.bars {
+    font-family: 'libre barcode 128 text', 'Neonderthaw', 'libertinus math';
+}
+
+h2.neon {
+    font-family: 'Neonderthaw', 'libre barcode 128 text', 'libertinus math';
+}
+
+h2.uni {
+    font-family: 'libertinus math', 'libertinus serif', 'libertinus sans';
+    letter-spacing: 30%;
+}
+
+p {
+    font-family: 'libertinus sans', 'libertinus serif', 'libertinus math';
+    letter-spacing: 10%;
+}
+
+p.neon {
+    font-family: 'Neonderthaw', 'libre barcode 128 text', 'libertinus math';
+}
+
+p.exp-blurb {
+    letter-spacing: 25%;
+}
+
+p.breathe {
+    font-family: 'libertinus serif', 'libertinus sans', 'libertinus math';
+    letter-spacing: 10%;
+}
