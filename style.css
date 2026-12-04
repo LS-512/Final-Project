@@ -1,6 +1,12 @@
 * {
     background-color: #1E1E1E;
     color: white;
+    max-width: 360px;
+    justify-self:center;
+}
+
+header {
+    justify-self:left;
 }
 
 h1 {
@@ -13,6 +19,17 @@ h2.bars {
 
 h2.neon {
     font-family: 'Neonderthaw', 'libre barcode 128 text', 'libertinus math';
+    background:#1B1218;
+    color: #FFB4E5;
+}
+h2.neon2 {
+    font-family: 'Neonderthaw', 'libre barcode 128 text', 'libertinus math';
+    background:#1B1218;color: #CFB4FF;
+}
+.neon-line {
+    display:flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 h2.uni {
@@ -27,6 +44,9 @@ p {
 
 p.neon {
     font-family: 'Neonderthaw', 'libre barcode 128 text', 'libertinus math';
+    background:#1B1218;
+    color: #FFB4E5;
+    font-weight: bold;
 }
 
 p.exp-blurb {
@@ -36,4 +56,59 @@ p.exp-blurb {
 p.breathe {
     font-family: 'libertinus serif', 'libertinus sans', 'libertinus math';
     letter-spacing: 10%;
+}
+
+.button-primary {
+        padding: 0.6rem 1.25rem;
+        font-weight: 600;
+        color: #000000;
+        background-color: #D9D9D9;
+        text-decoration: none;
+        border-radius: 10px;
+}
+
+
+section {
+    padding: 1rem 0;
+}
+
+section.influences{
+    background: #1B1218;
+    width:100%;
+}
+section.influences * {
+    background: #1B1218;
+}
+section.influences > div:last-child {
+    width: 100%;
+    max-width: none;
+    display: flex;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    padding-right: 1rem;
+}
+
+ul.influences {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    background:#1B1218;
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+    margin: 1rem;
+    max-width: 66%;
+}
+
+ul.influences li {
+    justify-self:left;
+}
+
+.button-outline {
+    font-family: 'neonderthaw';
+    padding: 0.6rem 1.25rem;
+    font-weight: 500;
+    color: #FF3131;
+    text-decoration:underline double #FF3131 0.1px;
+    border-radius: 10px;
+    justify-self:right;
 }
