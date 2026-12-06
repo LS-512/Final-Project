@@ -217,7 +217,7 @@ section.experience h2.uni {
     font-weight:100;
     text-align:center;
 }
-section.exp-grid {
+element.exp-grid {
     display:grid;
     grid-template-columns: 3fr 2fr;
     padding-top:-2rem;
@@ -338,6 +338,45 @@ p.breathe {
     font-weight:100;
 }
 
+
+
+section.background {
+    animation: sectionslide-L 0.5s ease-in-out;
+}
+section.experience.is-visible,
+section.aspiration.is-visible {
+    animation: sectionslide-L 0.5s ease-in-out 1 normal forwards;
+}
+section.influences.is-visible,
+section.design-philo.is-visible {
+    animation: sectionslide-R 0.5s ease-in-out 1 normal forwards;
+}
+
+
+
+@keyframes sectionslide-L {
+    from {
+        transform: translatex(-100px);
+        opacity:0;
+    }
+    to {
+        transform: translatex(0);
+        opacity:1;
+    }
+}
+@keyframes sectionslide-R {
+    from {
+        transform: translatex(100px);
+        opacity:0;
+    }
+    to {
+        transform: translatex(0);
+        opacity:1;
+    }
+}
+
+
+
 @media (min-width: 600px) {
     section.background h2.bars {
         max-width: 90%;
@@ -398,7 +437,7 @@ p.breathe {
         font-size: clamp(1rem, 3.5vw, 3rem);
     }
 
-    section.exp-grid {
+    element.exp-grid {
         width: 100%;
         max-width: 90%;
         grid-template-columns: minmax(0, 3fr) minmax(180px, 2fr);
@@ -406,17 +445,17 @@ p.breathe {
         margin-inline: auto;
     }
 
-    section.exp-grid .left{
+    element.exp-grid .left{
         padding: clamp(2rem, 7vw, 4rem) 0;
     }
 
-    section.exp-grid .right {
+    element.exp-grid .right {
         display: flex;
         align-items: center;
         justify-content: center;
     }
 
-    section.exp-grid .right img {
+    element.exp-grid .right img {
         width: 100%;
     }
 

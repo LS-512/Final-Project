@@ -69,21 +69,21 @@
     <section class="experience">
         <h2 class="uni">MY EXPERIENCE IN THE INDUSTRY</h2>
         <hr class="exp-divider">
-        <section class="exp-grid">
-            <section class="left">
+        <element class="exp-grid">
+            <element class="left">
                 <p class="exp-blurb">Studying visual and game design at Texas Tech University.</p>
                 <ul class="exp">
                     <li><p>Knows Python, HTML, CSS, and JavaScript</p></li>
                     <li><p>15 years of freelance creative writing experience</p></li>
                     <li><p>Involved in indie play test communities</p></li>
                 </ul>
-            </section>
-            <section class="right">
+            </element>
+            <element class="right">
                 <img src="images/ttu.png" alt="A tower of the English Building at Texas Tech University"
                     description="picture by iStock"
                     width="100px">
-            </section>
-        </section>
+            </element>
+        </element>
         <a href="#" class="button-primary">Read More</a>    
     </section>
 
@@ -105,5 +105,21 @@
         </div>
         <p class="breathe">Dear Gods Just Let Me Create.</p>
     </section>
+    <script>
+    const sections = document.querySelectorAll(
+        "section.experience, section.aspiration, section.influences, section.design-philo"
+    );
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    });
+
+    sections.forEach(section => observer.observe(section));
+</script>
 </body>
 </html>
