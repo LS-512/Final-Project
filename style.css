@@ -146,6 +146,11 @@ section.background .button-primary:hover {
     background-color: var(--bg-color1);
     color: var(--bg-color3);
 }
+section.background .button-primary:active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--bg-color1);
+}
 
 .background p {
     max-width:80%;
@@ -192,10 +197,11 @@ ul.influences li {
     justify-self:left;
 }
 
-element.influence-image {
-    width:30%;
+.influence-image {
+    display: inline-block;
+    transition: transform 0.2s ease;
 }
-element.influence-image:hover {
+.influence-image:hover {
     transform: scale(1.3);
 }
 
@@ -275,6 +281,11 @@ section.experience .button-primary:hover {
     background-color: var(--bg-color3);
     color: var(--accent-color);
 }
+section.experience .button-primary:active {
+    background-color: var(--bg-color1);
+    border-color: var(--bg-color1);
+    color: var(--accent-color);
+}
 
 section.design-philo{
     background: var(--bg-color1);
@@ -320,6 +331,11 @@ section.design-philo .button-primary:hover {
     background-color: var(--bg-color1);
     color: var(--bg-color3);
 }
+section.design-philo .button-primary:active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--bg-color1);
+}
 
 section.aspiration{
     background: var(--bg-color4);
@@ -354,6 +370,9 @@ section.aspiration .branches img {
 section.aspiration .branches img:hover {
     filter: brightness(0.85);
     filter: sepia(30%) saturate(1.15);
+}
+section.aspiration .branches img:active {
+    filter: brightness(10);
 }
 
 p.breathe {
