@@ -23,9 +23,10 @@ header {
     justify-self:left;
 }
 
-h1 {
+h1.logo {
     font-family: 'Jaini Purva', 'libertinus math', 'libertinus serif', 'libertinus sans';
     font-size:clamp(2rem, 5vw, 4rem);
+    margin:0;
 }
 
 h2.bars {
@@ -99,9 +100,9 @@ p.breathe {
 }
 
 .button-primary {
-        padding: 0.5rem 0.6rem;
+        padding: 0.3333rem 0.4rem;
         font-weight: 600;
-        font-size: clamp(0.8rem, 5vh, 2.4rem);
+        font-size: clamp(0.5333rem, 3.3333vh, 1.6rem);
         color: #000000;
         background-color: #D9D9D9;
         text-decoration: none;
@@ -127,6 +128,7 @@ section.background .button-primary {
     background-color: #D9D9D9;
     font-weight: 100;
     letter-spacing: 20%;
+    font-size: clamp(0.5333rem, 3.3333vh, 1.6rem);
 }
 .background p {
     max-width:80%;
@@ -178,12 +180,12 @@ element.influence-image {
 
 .button-outline {
     font-family: 'neonderthaw';
-    font-size: clamp(0.5rem, 5vw, 16.667vw);
-    padding: 0.6rem 1.25rem;
+    font-size: clamp(0.3333rem, 3.3333vw, 11.1113vw);
+    padding: 0.4rem 0.8333rem;
     font-weight: 100;
     color: #FF3131;
     text-decoration:underline double #FF3131 0.01px;
-    border-radius: 10px;
+    border-radius: 6.6667px;
     justify-self:right;
     margin-top:none;
 }
@@ -231,9 +233,9 @@ ul.exp li {
     padding: 0.33rem
 }
 section.experience .button-primary {
-    padding: 0.5rem 0.6rem;
+    padding: 0.3333rem 0.4rem;
     font-weight: 600;
-    font-size: clamp(0.8rem, 6.67vh, 2.4rem);
+    font-size: clamp(0.5333rem, 4.4467vh, 1.6rem);
     color: #DFDFDF;
     background-color:#9E1A15;
     text-decoration: none;
@@ -267,11 +269,12 @@ section.design-philo h2.bars {
 }
 div.wizard-image {
     width: 80%;
+
 }
 section.design-philo .button-primary {
-    padding: 0.5rem 0.6rem;
+    padding: 0.3333rem 0.4rem;
     font-weight: 600;
-    font-size: clamp(0.8rem, 6.67vh, 2.4rem);
+    font-size: clamp(0.5333rem, 4.4467vh, 1.6rem);
     color: #000000;
     background-color:#D9D9D9;
     text-decoration: none;
@@ -283,7 +286,8 @@ section.design-philo .button-primary {
     width: fit-content;
     max-width: none;
     margin-inline: auto;
-    margin-top:0.5rem;
+    margin-top:5rem;
+    margin-bottom:3rem;
 }
 
 section.aspiration{
@@ -320,6 +324,7 @@ p.breathe {
     font-size: clamp(0.6rem, 5vh, 1.8rem);
     text-align:center;
     margin-top:1rem;
+    font-weight:100;
 }
 
 @media (min-width: 600px) {
@@ -339,7 +344,7 @@ p.breathe {
     section.background .button-primary,
     section.experience .button-primary, 
     section.design-philo .button-primary {
-        padding: 1.5rem 1.8rem;
+        padding: 1rem 1.2rem;
     }
 
     section.influences .neon-line {
@@ -446,16 +451,18 @@ p.breathe {
     }
 
     section.aspiration h2.uni {
-        font-size: clamp(2rem, 4vw, 3.5rem);
+        font-size: clamp(2rem, 4vw, 2.75rem);
     }
 
     section.aspiration .branches {
         width: 70%;
+        max-width:760px;
         margin-inline: auto;
     }
 
     section.aspiration p.breathe {
-        font-size: clamp(0.5rem, 1.8vw, 2rem);
+        font-size: clamp(0.5rem, 1.8vw, 1.25rem);
+        padding-top:2.5rem;
     }
 }
 
