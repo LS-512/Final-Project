@@ -1,0 +1,1 @@
+This is a final project for a web design class. It has 5 story-telling sections with related calls to action: backstory, inspirations, current experience, design philosophy, and aspirations. I challenged myself to make it fully animated.
