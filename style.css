@@ -1,584 +1,936 @@
-:root {
-    --bg-color1: #121212;
-    --bg-color2: #1B1218;
-    --bg-color3:#DFDFDF;
-    --bg-color4:#001712;
-    --accent-color:#9E1A15;
-    --text-color: #FFFFFF;
-    --neon-button: #FF3131;
-    --neon-hover:#ffc2c2;
+/* ==========================================================================
+   Lauren Stuart: portfolio landing page
+
+   1. Tokens          5. Hero              9. Aspirations
+   2. Base            6. Influences       10. Contact
+   3. Shared pieces   7. Experience       11. Footer
+   4. Header + menu   8. Philosophy       12. Motion
+   ========================================================================== */
+
+/* 1. Tokens
+   ========================================================================== */
+
+/* Stand-ins shown while the web fonts load. Each is scaled so its letters take
+   the same width as the real font, which keeps lines from re-wrapping and the
+   page from jumping when the fonts arrive. */
+@font-face {
+    font-family: 'Bars Fallback';
+    src: local('Courier New'), local('Courier'), local('Menlo');
+    size-adjust: 55%;
 }
 
-* {
+@font-face {
+    font-family: 'Sans Fallback';
+    src: local('Arial'), local('Helvetica'), local('Roboto');
+    size-adjust: 92%;
+}
+
+@font-face {
+    font-family: 'Serif Fallback';
+    src: local('Georgia'), local('Noto Serif');
+    size-adjust: 93%;
+}
+
+:root {
+    /* Colour: one world per section, plus the neon signs */
+    --ink: #121212;
+    --coal: #1E1E1E;
+    --plum: #1B1218;
+    --bone: #DFDFDF;
+    --pine: #001712;
+    --blood: #9E1A15;
+    --neon-red: #FF3131;
+    --neon-red-soft: #FFC2C2;
+
+    /* Type */
+    --font-logo: 'Jaini Purva', 'Serif Fallback', Georgia, serif;
+    --font-bars: 'Libre Barcode 128 Text', 'Bars Fallback', monospace;
+    --font-neon: 'Neonderthaw', 'Serif Fallback', cursive;
+    --font-serif: 'Libertinus Serif', 'Serif Fallback', Georgia, serif;
+    --font-sans: 'Libertinus Sans', 'Sans Fallback', system-ui, sans-serif;
+
+    /* Layout */
+    --gutter: clamp(1.25rem, 5vw, 3rem);
+    --page-width: 70rem;
+    --section-space: clamp(3.5rem, 9vw, 6.5rem);
+    --header-height: 4.25rem;
+
+    /* Overridden per section so focus rings and rules stay visible */
+    --focus: #FFB4E5;
+    --rule: rgb(223 223 223 / 0.25);
+}
+
+/* 2. Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
-    background-color: #1E1E1E;
-    color: var(--bg-color3);
     margin: 0;
-    font-size: 10px;
+    background: var(--coal);
+    color: var(--bone);
+    font-family: var(--font-sans);
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-size: inherit;
+    font-weight: 400;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
 }
 
 img {
+    display: block;
     max-width: 100%;
     height: auto;
 }
 
-.site-header {
-    width: 100%;
-    padding-inline: 1rem 0;
+a {
+    color: inherit;
 }
 
-header {
-    justify-self:left;
+:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
 }
 
-h1.logo {
-    font-family: 'Jaini Purva', 'libertinus math', 'libertinus serif', 'libertinus sans';
-    font-size:clamp(2rem, 5vw, 4rem);
-    margin:0;
+::selection {
+    background: var(--blood);
+    color: var(--bone);
 }
 
-h2.bars {
-    font-family: 'libre barcode 128 text', 'Neonderthaw', 'libertinus math';
-    font-size: clamp(3rem,25vw,9rem);
-    color: var(--bg-color3);
-    font-weight:100;
-    text-align:left;
+/* 3. Shared pieces
+   ========================================================================== */
+
+.container {
+    width: min(100% - 2 * var(--gutter), var(--page-width));
+    margin-inline: auto;
 }
 
-h2.neon {
-    font-family: 'Neonderthaw', 'libre barcode 128 text', 'libertinus math';
-    background: var(--bg-color2);
-    color: #FFB4E5;
-    font-size: clamp(3rem,25vw,9rem);
-    font-weight: 500;
-}
-h2.neon2 {
-    font-family: 'Neonderthaw', 'libre barcode 128 text', 'libertinus math';
-    background: var(--bg-color2);
-    color: #CFB4FF;
-    font-size: clamp(3rem,25vw,9rem);
-    font-weight: 500;
-}
-.neon-line {
-    display:flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+.section {
+    padding-block: var(--section-space);
+    overflow: hidden;
+    overflow: clip;
 }
 
-.section-divider {
+/* Film grain: a faint layer of noise over the dark sections */
+.grain {
+    position: relative;
+    isolation: isolate;
+}
+
+.grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -0.55'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    z-index: 30;
+    padding: 0.75rem 1rem;
+    border-radius: 0 0 5px 5px;
+    background: var(--bone);
+    color: var(--ink);
+    transform: translateY(-110%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+/* Barcode lettering: hero line, philosophy, contact */
+.bars {
+    font-family: var(--font-bars);
+    font-size: clamp(3rem, 11vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-wrap: balance;
+}
+
+/* Tracked serif capitals: experience, aspirations */
+.uni {
+    padding-left: 0.3em; /* balances the trailing letter-space so the line centres */
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 0.9rem + 2.2vw, 2.5rem);
+    line-height: 1.4;
+    letter-spacing: 0.3em;
+    text-align: center;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+/* Neon tube lettering: influences */
+.neon {
+    font-family: var(--font-neon);
+    letter-spacing: 0;
+    color: var(--neon);
+    text-shadow: 0 0 0.35em var(--neon-glow);
+}
+
+.neon--pink {
+    --neon: #FFB4E5;
+    --neon-glow: rgb(255 120 205 / 0.5);
+}
+
+.neon--lilac {
+    --neon: #CFB4FF;
+    --neon-glow: rgb(160 120 255 / 0.55);
+}
+
+.rule {
+    width: min(100%, 56rem);
+    margin: 1.5rem auto 0;
     border: 0;
-    border-top: 1px solid #4C353D;
-    width: 80%;
-    margin-top:-1rem;
-    margin-bottom: 2rem;
+    border-top: 1px solid var(--rule);
 }
 
-h2.uni {
-    font-family: 'libertinus math', 'libertinus serif', 'libertinus sans';
-    letter-spacing: 30%;
-}
-
-p {
-    font-family: 'libertinus sans', 'libertinus serif', 'libertinus math';
-    letter-spacing: 10%;
-    font-size: clamp(1rem,8.33vw,3rem);
-}
-
-p.neon {
-    font-family: 'Neonderthaw', 'libre barcode 128 text', 'libertinus math';
-    background: var(--bg-color2);
-    color: #FFB4E5;
-    font-weight: 500;
-    font-size: clamp(2rem,16.667vw,6rem);
-}
-p.neon2 {
-    font-family: 'Neonderthaw', 'libre barcode 128 text', 'libertinus math';
-    background: var(--bg-color2);
-    color: #CFB4FF;
-    font-weight: 500;
-    font-size: clamp(2rem,16.667vw,6rem);
-}
-
-p.exp-blurb {
-    letter-spacing: 25%;
-}
-
-p.breathe {
-    font-family: 'libertinus serif', 'libertinus sans', 'libertinus math';
-    letter-spacing: 10%;
-}
-
-.button-primary {
-        padding: 0.3333rem 0.4rem;
-        font-weight: 600;
-        font-size: clamp(0.5333rem, 3.3333vh, 1.6rem);
-        color: var(--bg-color1);
-        background-color: var(--bg-color3);
-        text-decoration: none;
-        border-radius: 5px;
-}
-
-section {
-    padding: 1rem 0;
-}
-
-section.background{
-    background: var(--bg-color1);
-    max-width:100%;
-    text-align:center;
-    padding:0.5rem 0.85rem;
-    padding-bottom: 5rem;
-}
-section.background * {
-    background: var(--bg-color1);
-    
-}
-section.background .button-primary {
-    background-color: var(--bg-color3);
-    border: 3px solid var(--bg-color3);
-    font-weight: 100;
-    letter-spacing: 20%;
-    font-size: clamp(0.5333rem, 3.3333vh, 1.6rem);
-}
-section.background .button-primary:hover {
-    background-color: var(--bg-color1);
-    color: var(--bg-color3);
-}
-section.background .button-primary:active {
-    background-color: var(--accent-color);
-    border-color: var(--accent-color);
-    color: var(--bg-color1);
-}
-
-.background p {
-    max-width:80%;
-    letter-spacing: 20%;
-    word-spacing: 2px;
-    font-weight:100;
-    font-size:clamp(0.8rem, 5vh, 2.4rem);
-    padding-top:0.25rem;
-    padding-bottom: 0.25rem;
-}
-
-section.influences{
-    background: var(--bg-color2);
-    width:100%;
-}
-section.influences * {
-    background: var(--bg-color2);
-}
-section.influences > div:last-child {
-    width: 100%;
-    max-width: none;
+.actions {
     display: flex;
-    justify-content: flex-end;
-    box-sizing: border-box;
-    padding-right: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.25rem;
 }
 
-ul.influences {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    background: var(--bg-color2);
-    gap: 24px;
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0;
-    width: 66%;
-    max-width: none;
-    justify-self: start;
-}
-section.influences .influence-list {
-    width: 80%;
-}
-ul.influences li {
-    justify-self:left;
-}
+/* Buttons fill with one colour and swap to an outline on hover */
+.button {
+    --btn: var(--bone);
+    --btn-text: var(--ink);
+    --btn-press: var(--blood);
 
-.influence-image {
     display: inline-block;
-    transition: transform 0.2s ease;
-}
-.influence-image:hover {
-    transform: scale(1.3);
-}
-
-.button-outline {
-    font-family: 'neonderthaw';
-    font-size: clamp(0.3333rem, 3.3333vw, 11.1113vw);
-    padding: 0.4rem 0.8333rem;
-    font-weight: 100;
-    color: var(--neon-button);
-    text-decoration:underline double var(--neon-button) 0.01px;
-    justify-self:right;
-    margin-top:none;
-    transition: transform 0.2s ease;
-}
-.button-outline:hover{
-    transform: scale(1.3);
-    color: var(--neon-hover);
-    text-decoration:underline double var(--neon-hover) 0.01px;
-}
-.button-outline:active{
-    transform: scale(0.7);
-    color: var(--bg-color1);
-    text-decoration:underline double var(--bg-color1) 0.01px;
-    font-weight:900;
-}
-
-section.experience{
-    background: var(--bg-color3);
-    padding:1rem;
-}
-section.experience * {
-    background: var(--bg-color3);
-    color: var(--bg-color1);
-    padding:0;
-    width:100%;
-}
-section.experience h2.uni {
-    color: var(--accent-color);
-    font-size: clamp(1.2rem, 10vh, 3.6rem);
-    font-weight:100;
-    text-align:center;
-}
-element.exp-grid {
-    display:grid;
-    grid-template-columns: 3fr 2fr;
-    padding-top:-2rem;
-    width:95%;
-}
-.exp-divider {
-    border: 0;
-    border-top: 1px solid #1E1E1E;
-    width: 80%;
-}
-p.exp-blurb {
-    font-family:'libertinus sans', 'libertinus serif', 'libertinus math';
-    text-align:justify;
-    font-size: clamp(1rem, 8.33vh, 3rem);
-    font-weight:500;
-    width:85%;
-}
-ul.exp {
-    width:65%;
-    font-size: clamp(0.8rem, 6.67vh, 2.4rem);
-    margin-top:-0.5rem;
-}
-ul.exp li {
-    padding: 0.33rem
-}
-section.experience .button-primary {
-    padding: 0.3333rem 0.4rem;
-    font-weight: 600;
-    font-size: clamp(0.5333rem, 4.4467vh, 1.6rem);
-    color: var(--bg-color3);
-    background-color:var(--accent-color);
-    border: 3px solid var(--accent-color);
-    text-decoration: none;
+    padding: 0.8rem calc(1.3rem - 0.2em) 0.8rem 1.3rem; /* less on the right to offset letter-spacing */
+    border: 3px solid var(--btn);
     border-radius: 5px;
-    max-width:1%;
-    font-weight: 100;
-    letter-spacing: 20%;
-    display: block;
-    width: fit-content;
-    max-width: none;
-    margin-inline: auto;
-    margin-top:0.5rem;
-}
-section.experience .button-primary:hover {
-    background-color: var(--bg-color3);
-    color: var(--accent-color);
-}
-section.experience .button-primary:active {
-    background-color: var(--bg-color1);
-    border-color: var(--bg-color1);
-    color: var(--accent-color);
-}
-
-section.design-philo{
-    background: var(--bg-color1);
-    padding:1rem;
-}
-section.design-philo * {
-    background: var(--bg-color1);
-    color: var(--bg-color3);
-    padding:0;
-    width:100%;
-}
-section.design-philo h2.bars {
-    letter-spacing:10%;
-    line-height:0.875rem;
-    text-align:center;
-    width:85%;
-    font-weight:100;
-}
-div.wizard-image {
-    width: 80%;
-
-}
-section.design-philo .button-primary {
-    padding: 0.3333rem 0.4rem;
-    font-weight: 600;
-    font-size: clamp(0.5333rem, 4.4467vh, 1.6rem);
-    color: var(--bg-color1);
-    background-color: var(--bg-color3);
-    border: 3px solid var(--bg-color3);
+    background: var(--btn);
+    color: var(--btn-text);
+    font-size: 1rem;
+    line-height: 1.2;
+    letter-spacing: 0.2em;
+    text-align: center;
     text-decoration: none;
-    border-radius: 5px;
-    max-width:1%;
-    font-weight: 100;
-    letter-spacing: 20%;
-    display: block;
-    width: fit-content;
-    max-width: none;
-    margin-inline: auto;
-    margin-top:5rem;
-    margin-bottom:3rem;
-}
-section.design-philo .button-primary:hover {
-    background-color: var(--bg-color1);
-    color: var(--bg-color3);
-}
-section.design-philo .button-primary:active {
-    background-color: var(--accent-color);
-    border-color: var(--accent-color);
-    color: var(--bg-color1);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-section.aspiration{
-    background: var(--bg-color4);
-    padding:1rem;
+.button:hover {
+    background: transparent;
+    color: var(--btn);
 }
-section.aspiration * {
-    background: var(--bg-color4);
-    color: var(--bg-color3);
-    padding:0;
-    width:100%;
+
+.button:active {
+    border-color: var(--btn-press);
+    background: var(--btn-press);
+    color: var(--bone);
 }
-section.aspiration h2.uni {
-    font-size: clamp(1.4rem, 11.66662vh, 4.2rem);
-    font-weight:100;
-    text-align:center;
-    letter-spacing:40%;
+
+.button--ghost {
+    background: transparent;
+    color: var(--btn);
 }
-div.branches {
-    width: 80%;
+
+.button--ghost:hover {
+    background: var(--btn);
+    color: var(--btn-text);
+}
+
+.button--blood {
+    --btn: var(--blood);
+    --btn-text: var(--bone);
+    --btn-press: var(--ink);
+}
+
+.button--small {
+    padding-block: 0.5rem;
+    padding-inline: 0.95rem calc(0.95rem - 0.2em);
+    border-width: 2px;
+    font-size: 0.9375rem;
+}
+
+/* 4. Header + menu
+   ========================================================================== */
+
+.site-header {
+    position: relative;
+    z-index: 20;
+    border-bottom: 1px solid rgb(223 223 223 / 0.14);
+    background: var(--coal);
+}
+
+.js .site-header {
+    position: sticky;
+    top: 0;
+}
+
+.site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    min-height: var(--header-height);
+}
+
+.logo {
+    font-family: var(--font-logo);
+    font-size: clamp(1.9rem, 1.6rem + 1.2vw, 2.4rem);
+    line-height: 1;
+    letter-spacing: 0;
+    text-decoration: none;
+}
+
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem clamp(1rem, 2.2vw, 2rem);
+}
+
+.site-nav__link {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.7rem;
+    color: rgb(223 223 223 / 0.82);
+    font-size: 0.9375rem;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+/* A strip of barcode under the link you are hovering or reading */
+.site-nav__link::after {
+    content: '';
+    position: absolute;
+    right: 0.14em;
+    bottom: 0.2rem;
+    left: 0;
+    height: 5px;
+    background: repeating-linear-gradient(
+        90deg,
+        currentColor 0 2px,
+        transparent 2px 3px,
+        currentColor 3px 4px,
+        transparent 4px 6px,
+        currentColor 6px 9px,
+        transparent 9px 10px,
+        currentColor 10px 11px,
+        transparent 11px 14px,
+        currentColor 14px 16px,
+        transparent 16px 17px
+    );
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current] {
+    color: #FFFFFF;
+}
+
+.site-nav__link:hover::after {
+    opacity: 0.5;
+}
+
+.site-nav__link[aria-current]::after {
+    opacity: 1;
+}
+
+.nav-toggle {
+    display: none;
+    padding: 0.5rem calc(0.9rem - 0.2em) 0.5rem 0.9rem;
+    border: 2px solid var(--bone);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--bone);
+    font: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+}
+
+.nav-toggle[aria-expanded='true'] {
+    background: var(--bone);
+    color: var(--ink);
+}
+
+/* Small screens: the links fold away behind the Menu button.
+   Without JavaScript they simply wrap under the logo instead. */
+@media (max-width: 55.99em) {
+    .js .nav-toggle {
+        display: inline-block;
+    }
+
+    .js .site-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        padding: 0.25rem var(--gutter) 1.5rem;
+        border-bottom: 1px solid rgb(223 223 223 / 0.14);
+        background: var(--coal);
+    }
+
+    .js .site-nav.is-open {
+        display: block;
+    }
+
+    .js .site-nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .js .site-nav__link {
+        display: block;
+        padding-block: 0.95rem;
+        border-bottom: 1px solid rgb(223 223 223 / 0.1);
+        font-size: 1.0625rem;
+    }
+
+    .js .site-nav__link::after {
+        right: auto;
+        bottom: 0.55rem;
+        width: 5.5rem;
+    }
+
+    .js .site-nav .button {
+        display: block;
+        margin-top: 1.25rem;
+        padding-block: 0.8rem;
+        font-size: 1rem;
+    }
+}
+
+/* 5. Hero
+   ========================================================================== */
+
+.hero {
+    padding-block: clamp(3.5rem, 11vw, 7rem) clamp(4rem, 12vw, 8rem);
+    background: radial-gradient(90% 120% at 22% 38%, #1B1B1B 0%, var(--ink) 55%, #0C0C0C 100%);
+    overflow: hidden;
+    overflow: clip;
+}
+
+.hero__hello {
+    display: block;
+    margin-bottom: 1.25rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 1.05rem + 1vw, 1.75rem);
+    line-height: 1.3;
+    letter-spacing: 0.1em;
+}
+
+.hero__title .bars {
+    position: relative;
+    display: block;
+    font-size: clamp(3rem, 12.5vw, 5.75rem);
+}
+
+.hero__lede {
+    max-width: 36rem;
+    margin-top: 1.75rem;
+    font-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+    line-height: 1.65;
+    letter-spacing: 0.12em;
+}
+
+/* 6. Influences
+   ========================================================================== */
+
+.influences {
+    --rule: #4C353D;
+    background:
+        radial-gradient(34rem 16rem at 50% 9rem, rgb(255 120 205 / 0.1), transparent 70%),
+        radial-gradient(30rem 14rem at 50% 15rem, rgb(160 120 255 / 0.08), transparent 70%),
+        var(--plum);
+}
+
+.neon-title {
+    font-size: clamp(3.25rem, 10.5vw, 6rem);
+    line-height: 1.1;
+    text-align: center;
+}
+
+.neon-title span {
+    display: block;
+}
+
+.influence-list {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(2.25rem, 6vw, 4rem);
+}
+
+.influence {
+    display: grid;
+    grid-template-columns: clamp(4.75rem, 25vw, 8.5rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.125rem;
+}
+
+.influence img {
+    width: 100%;
+    box-shadow: 0 1.25rem 2.5rem -1rem rgb(0 0 0 / 0.9), 0 0 2.75rem -0.9rem var(--neon-glow);
+    transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+.influence:hover img {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+    box-shadow: 0 1.25rem 2.5rem -1rem rgb(0 0 0 / 0.9), 0 0 3rem -0.4rem var(--neon-glow);
+}
+
+.influence__name {
+    font-size: clamp(1.6rem, 7.6vw, 3.25rem);
+    line-height: 1.15;
+    transition: text-shadow 0.3s ease;
+}
+
+.influence:hover .influence__name {
+    text-shadow: 0 0 0.2em var(--neon), 0 0 0.6em var(--neon-glow);
+}
+
+.section-next {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    text-align: right;
+}
+
+.neon-link {
+    display: inline-block;
+    font-family: var(--font-neon);
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--neon-red);
+    text-decoration: underline double;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.12em;
+    transform-origin: right center;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.neon-link:hover {
+    color: var(--neon-red-soft);
+    transform: scale(1.08);
+}
+
+.neon-link:active {
+    transform: scale(0.95);
+}
+
+/* Wider screens: the covers stand side by side at one height, like a shelf */
+@media (min-width: 48em) {
+    .influence-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: end;
+        gap: clamp(1.5rem, 4vw, 3.5rem);
+    }
+
+    .influence {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 1.25rem;
+        text-align: center;
+    }
+
+    .influence img {
+        width: auto;
+        height: clamp(12.5rem, 25vw, 19rem);
+        object-fit: contain;
+    }
+
+    .influence__name {
+        font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+    }
+}
+
+/* 7. Experience
+   ========================================================================== */
+
+.experience {
+    --focus: var(--ink);
+    --rule: rgb(18 18 18 / 0.45);
+    background: var(--bone);
+    color: var(--ink);
+}
+
+.experience .uni {
+    color: var(--blood);
+}
+
+.experience__grid {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: clamp(2rem, 6vw, 4rem);
+}
+
+.experience__blurb {
+    max-width: 24ch;
+    font-size: clamp(1.375rem, 1.1rem + 1.5vw, 2rem);
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+}
+
+.facts {
+    margin-top: 2rem;
+    border-top: 1px solid rgb(18 18 18 / 0.25);
+}
+
+.facts > div {
+    padding-block: 0.9rem;
+    border-bottom: 1px solid rgb(18 18 18 / 0.25);
+}
+
+.facts dt {
+    color: var(--blood);
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-style: italic;
+}
+
+.experience .button {
+    margin-top: 2rem;
+}
+
+.experience__figure {
+    width: min(100% - 0.75rem, 24rem);
+    margin: 0;
+}
+
+.experience__figure img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
+    box-shadow: 0.75rem 0.75rem 0 var(--blood);
+}
+
+.experience__figure figcaption {
+    margin-top: 1.6rem;
+    font-family: var(--font-serif);
+    font-size: 0.9375rem;
+    font-style: italic;
+}
+
+@media (min-width: 30em) {
+    .facts > div {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        align-items: baseline;
+        gap: 1rem;
+    }
+}
+
+@media (min-width: 48em) {
+    .experience__grid {
+        grid-template-columns: minmax(0, 3fr) minmax(14rem, 2fr);
+        align-items: center;
+        gap: clamp(2.5rem, 7vw, 6rem);
+    }
+
+    .experience__figure {
+        width: min(100% - 0.75rem, 19rem);
+        justify-self: center;
+    }
+
+    .experience__figure img {
+        aspect-ratio: auto;
+    }
+}
+
+/* 8. Philosophy
+   ========================================================================== */
+
+.philosophy {
+    background: var(--ink);
+}
+
+.philosophy__grid {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.philosophy .button {
+    margin-top: 2rem;
+}
+
+@media (min-width: 60em) {
+    .philosophy__grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+        align-items: center;
+        gap: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .philosophy__statement {
+        font-size: clamp(3rem, 5.6vw, 4.5rem);
+    }
+}
+
+/* 9. Aspirations
+   ========================================================================== */
+
+.aspirations {
+    background: radial-gradient(60rem 34rem at 50% 48%, #05271F 0%, var(--pine) 70%);
+    text-align: center;
+}
+
+.aspirations .uni {
+    padding-left: 0.4em;
+    letter-spacing: 0.4em;
+}
+
+.aspirations__image {
+    width: min(100%, 47.5rem);
+    margin: clamp(2rem, 5vw, 3rem) auto 0;
     border-radius: 25px;
-    overflow:hidden;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    box-shadow: 0 2rem 4rem -2rem rgb(0 0 0 / 0.85);
+    transition: filter 0.3s ease;
 }
-section.aspiration .branches,
-section.aspiration .branches a,
-section.aspiration .branches img {
-    padding: 0;
-}
-section.aspiration .branches img {
-    display: block;
-    transition: filter 0.2s ease;
-}
-section.aspiration .branches img:hover {
-    filter: brightness(0.85);
+
+.aspirations__image:hover {
     filter: sepia(30%) saturate(1.15);
 }
-section.aspiration .branches img:active {
-    filter: brightness(10);
+
+.breathe {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    font-family: var(--font-serif);
+    font-size: clamp(1.0625rem, 0.95rem + 0.8vw, 1.5rem);
+    letter-spacing: 0.1em;
 }
 
-p.breathe {
-    font-size: clamp(0.6rem, 5vh, 1.8rem);
-    text-align:center;
-    margin-top:1rem;
-    font-weight:100;
+/* 10. Contact
+   ========================================================================== */
+
+.contact {
+    --focus: var(--bone);
+    background: var(--blood);
 }
 
-
-
-section.background {
-    animation: sectionslide-L 0.5s ease-in-out;
-}
-section.experience.is-visible,
-section.aspiration.is-visible {
-    animation: sectionslide-L 0.5s ease-in-out 1 normal forwards;
-}
-section.influences.is-visible,
-section.design-philo.is-visible {
-    animation: sectionslide-R 0.5s ease-in-out 1 normal forwards;
+.contact__lede {
+    max-width: 34rem;
+    margin-top: 1.25rem;
+    font-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+    letter-spacing: 0.08em;
 }
 
-
-
-@keyframes sectionslide-L {
-    from {
-        transform: translatex(-100px);
-        opacity:0;
-    }
-    to {
-        transform: translatex(0);
-        opacity:1;
-    }
-}
-@keyframes sectionslide-R {
-    from {
-        transform: translatex(100px);
-        opacity:0;
-    }
-    to {
-        transform: translatex(0);
-        opacity:1;
-    }
+.contact .bars {
+    font-size: clamp(3rem, 12.5vw, 5.75rem);
 }
 
+.contact .button {
+    --btn-press: var(--ink);
+}
 
-
-@media (min-width: 600px) {
-    section.background h2.bars {
-        max-width: 90%;
-        margin-inline: auto;
-        font-size: clamp(3rem,10vh,9rem);
-    }
-
-    section.background p {
-        margin-inline: auto;
-        font-size: clamp(0.8rem, 3vh, 2.4rem);
-        padding-bottom: 1.5rem;
-    }
-
-    .button-primary, 
-    section.background .button-primary,
-    section.experience .button-primary, 
-    section.design-philo .button-primary {
-        padding: 1rem 1.2rem;
-    }
-
-    section.influences .neon-line {
-        justify-content: center;
-    }
-
-    section.influences h2.neon,
-    section.influences h2.neon2 {
-        font-size: clamp(1rem, 10vh, 10rem);
-        line-height: 1rem;
-    }
-
-    section.influences .section-divider {
-        width:85%;
-    }
-
-    section.influences .influence-list {
-        width: 90%;
-        margin-inline: auto;
-    }
-
-    ul.influences {
-        width: 100%;
-        grid-template-columns: 1fr minmax(0, 4fr);
-        align-items: center;
-        gap: 1.25rem 2rem;
-    }
-
-    ul.influences p.neon,
-    ul.influences p.neon2 {
-        font-size: clamp(2rem,7vh,6rem);
-        padding-left:clamp(1rem, 3vw, 2rem);
-    }
-
-    section.experience {
-        padding: 2.5rem clamp(1.5rem, 5vw, 4rem);
-    }
-
-    section.experience h2.uni {
-        font-size: clamp(1rem, 3.5vw, 3rem);
-    }
-
-    element.exp-grid {
-        width: 100%;
-        max-width: 90%;
-        grid-template-columns: minmax(0, 3fr) minmax(180px, 2fr);
-        gap: 2rem;
-        margin-inline: auto;
-    }
-
-    element.exp-grid .left{
-        padding: clamp(2rem, 7vw, 4rem) 0;
-    }
-
-    element.exp-grid .right {
+@media (min-width: 56em) {
+    .contact .container {
         display: flex;
-        align-items: center;
-        justify-content: center;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 3rem;
     }
 
-    element.exp-grid .right img {
-        width: 100%;
-    }
-
-    section.experience p,
-    section.experience ul.exp {
-        font-size: clamp(1rem, 3vw, 4rem);
-    }
-
-    section.experience p.exp-blurb {
-        width: 100%;
-    }
-
-    section.experience ul.exp {
-        width: 100%;
-    }
-
-    section.design-philo {
-        padding: 3rem 0;
-        text-align: center;
-    }
-    section.design-philo * {
-        padding: 1rem 0;
-        text-align: center;
-    }
-
-    section.design-philo h2.bars {
-        max-width: 85%;
-        margin: 1rem auto;
-        font-size: clamp(2.5rem, 10vw, 8rem);
-        line-height: 2.5rem;
-    }
-
-    section.design-philo .wizard-image {
-        width: 70%;
-        margin-inline: auto;
-    }
-
-    section.aspiration {
-        padding: 2.5rem 0;
-    }
-    section.aspiration * {
-        padding: 1rem 0 0;
-    }
-
-    section.aspiration h2.uni {
-        font-size: clamp(2rem, 4vw, 2.75rem);
-    }
-
-    section.aspiration .branches {
-        width: 70%;
-        max-width:760px;
-        margin-inline: auto;
-    }
-
-    section.aspiration p.breathe {
-        font-size: clamp(0.5rem, 1.8vw, 1.25rem);
-        padding-top:2.5rem;
+    .contact .actions {
+        flex-wrap: nowrap;
+        margin: 0 0 0.35rem;
     }
 }
 
-@media (min-width: 1000px) {
-    section.influences .influence-list {
-        max-width: 820px;
+/* 11. Footer
+   ========================================================================== */
+
+.site-footer {
+    padding-block: 2rem;
+    background: var(--ink);
+    color: rgb(223 223 223 / 0.75);
+    font-size: 0.9375rem;
+}
+
+.site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+}
+
+.site-footer a {
+    color: var(--bone);
+    text-underline-offset: 0.2em;
+}
+
+/* 12. Motion
+   Sections slide in from alternating sides. Only runs when JavaScript is on
+   and the visitor has not asked for reduced motion.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* The hero arrives line by line... */
+    .hero__hello,
+    .hero__title .bars,
+    .hero__lede,
+    .hero .actions {
+        animation: slide-in 0.6s ease-out both;
     }
 
-    section.exp-grid {
-        grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr);
-        gap: 4rem;
+    .hero__title .bars {
+        animation-delay: 0.1s;
+    }
+
+    .hero__lede {
+        animation-delay: 0.2s;
+    }
+
+    .hero .actions {
+        animation-delay: 0.3s;
+    }
+
+    /* ...then a scanner line reads the barcode once */
+    .hero__title .bars::after {
+        content: '';
+        position: absolute;
+        inset: -0.06em 0;
+        background: linear-gradient(
+            90deg,
+            transparent calc(50% - 1.1rem),
+            rgb(255 49 49 / 0.28) calc(50% - 2px),
+            var(--neon-red) calc(50% - 1px) calc(50% + 1px),
+            rgb(255 49 49 / 0.28) calc(50% + 2px),
+            transparent calc(50% + 1.1rem)
+        );
+        opacity: 0;
+        pointer-events: none;
+        animation: scan 1.5s cubic-bezier(0.45, 0, 0.55, 1) 0.95s both;
+    }
+
+    /* The neon sign flickers on as its section slides in */
+    .js .reveal.is-visible .neon-title .neon {
+        animation: neon-on 1.3s linear 0.3s both;
+    }
+
+    .js .reveal.is-visible .neon-title .neon + .neon {
+        animation-delay: 0.6s;
+    }
+
+    .js .reveal {
+        opacity: 0;
+        transform: translateX(-3rem);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .js .reveal[data-reveal='right'] {
+        transform: translateX(3rem);
+    }
+
+    .js .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-3rem);
+    }
+}
+
+@keyframes scan {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%);
+    }
+
+    8%,
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(50%);
+    }
+}
+
+@keyframes neon-on {
+    0% {
+        opacity: 0.18;
+        text-shadow: none;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    15% {
+        opacity: 0.3;
+        text-shadow: none;
+    }
+
+    26% {
+        opacity: 1;
+    }
+
+    32% {
+        opacity: 0.55;
+    }
+
+    40%,
+    100% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
     }
 }
